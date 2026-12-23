@@ -499,7 +499,7 @@ def main():
             # case 5: biweekly extra 0
             set_case(extra=0, freq="biweekly")
             r = ref_mortgage(350000, 6.5, 30, frequency="biweekly", extra=0)
-            check("case.biweekly", "격주(추가 0) → 반액 $1,106.12 · 완료일 January 2051 · 72개월 단축 · 절감 $102,809",
+            check("case.biweekly", "격주(추가 0) → 반액 $1,106.12 · 완료일 January 2051 · 71개월 단축 · 절감 $102,809",
                   page.inner_text("#pn-payment") == "$1,106.12" and page.inner_text("#pn-payoff-date") == "January 2051"
                   and page.get_attribute("#pn-months-saved", "data-value") == str(r["monthsSaved"])
                   and page.inner_text("#pn-interest-saved") == usd(r["interestSaved"]),
