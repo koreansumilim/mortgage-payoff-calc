@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF5E7">
+  <title>Mortgage Payoff Calculator — Extra Payments, Biweekly &amp; Interest Savings | PayoffNote</title>
+  <meta name="description" content="Free US mortgage payoff calculator: see how extra monthly payments, yearly or one-time lump sums, and biweekly payments (half the monthly payment × 26) shorten your payoff date and cut interest. Year-by-year balance comparison, payoff date and escrow kept separate.">
+  <meta name="keywords" content="mortgage payoff calculator, extra payment calculator, biweekly mortgage calculator, mortgage interest savings, loan payoff date calculator, amortization schedule, extra principal payment, annual lump sum mortgage, one-time lump sum mortgage, escrow calculator, home loan payoff, mortgage payoff note">
+  <meta name="author" content="PayoffNote">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />
+  <link rel="canonical" href="https://koreansumilim.github.io/mortgage-payoff-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PayoffNote — Mortgage Payoff &amp; Extra Payment Calculator">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Mortgage Payoff Calculator — Extra Payments, Biweekly &amp; Interest Savings | PayoffNote">
+  <meta property="og:description" content="Enter your loan and see how extra payments, lump sums and biweekly payments move your payoff date and cut interest — with a year-by-year balance ledger and escrow kept separate.">
+  <meta property="og:url" content="https://koreansumilim.github.io/mortgage-payoff-calc/">
+  <meta property="og:image" content="https://koreansumilim.github.io/mortgage-payoff-calc/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PayoffNote — Mortgage Payoff &amp; Extra Payment Calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mortgage Payoff Calculator — Extra Payments, Biweekly &amp; Interest Savings">
+  <meta name="twitter:description" content="See your new payoff date, months saved and interest saved from extra monthly, yearly, one-time or biweekly mortgage payments.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/mortgage-payoff-calc/previews/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234F7147'/%3E%3Crect x='14' y='12' width='36' height='40' rx='4' fill='%23FBF5E7'/%3E%3Cpath d='M20 22h24M20 30h24M20 38h16' stroke='%234F7147' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M20 14v4M28 14v4M36 14v4M44 14v4' stroke='%23B4633A' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is a monthly mortgage payment calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a fixed-rate, fully amortizing loan, the monthly principal & interest is M = P × r ÷ (1 − (1 + r)^−n), where P is the loan amount, r is the annual interest rate divided by 12, and n is the loan term in months. Each month, interest is charged on the remaining balance and the rest of the payment reduces principal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does an extra monthly payment shorten my mortgage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every extra dollar goes straight to principal, so all future interest is charged on a smaller balance. Because interest compounds over many years, even a modest extra monthly amount can cut months — sometimes years — off the payoff date and save thousands in interest. Enter an amount in the extra monthly payment field to see your own payoff date and savings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does biweekly payment work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In biweekly mode you pay half of your monthly principal & interest every two weeks. There are 26 biweekly payments in a year, which equals 13 monthly payments — the same as making one extra monthly payment each year. PayoffNote accrues interest at the annual rate divided by 26 for each biweekly period, so the payoff date reflects the earlier payments as well as the extra payment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are annual and one-time lump sums applied to principal right away?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. In this calculator an annual lump sum is applied once each year in the month you choose (for example every January, or every April with a tax refund), and a one-time lump sum is applied at the payment number you enter. Both reduce principal immediately and therefore cut future interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is escrow, and why is it shown separately?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Escrow is the account your mortgage servicer uses to collect and pay property taxes and homeowners insurance. Your monthly escrow amount is (annual property tax + annual homeowners insurance) ÷ 12. It is not principal or interest, extra payments do not change it, and PayoffNote keeps it on its own line so your total monthly housing payment stays realistic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does an extra $100 a month save on a 30-year mortgage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on your balance and rate, but the effect is large: on a $350,000 loan at 6.5% for 30 years, an extra $100 a month typically shortens the term by several years and saves tens of thousands of dollars in interest. Try your own numbers in the calculator — the year-by-year ledger shows how much principal ahead you are at the end of each year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my interest rate is 0%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculator still works: with a 0% rate the payment is simply the loan amount divided by the number of months, and extra payments shorten the term without any interest savings. Simply enter 0 in the interest rate field."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the payoff date change when I switch to biweekly with no extra payment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because 26 half-payments a year equal 13 full monthly payments — one extra payment per year. Even with the extra field set to $0, biweekly payments pay principal down faster and move the payoff date up compared with the monthly schedule."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator include PMI, HOA fees, closing costs or late fees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. PayoffNote covers principal, interest, and a simple escrow estimate for property tax and homeowners insurance. Private mortgage insurance (PMI), HOA dues, closing costs, late fees, rate changes on an adjustable-rate loan and lender-specific rounding are not modeled. Check your loan estimate or servicer statement for those amounts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is PayoffNote financial advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. PayoffNote is a free educational calculator and its results are estimates based on the numbers you enter and standard fixed-rate amortization conventions. It is not financial, tax, legal or investment advice. Your lender or servicer's actual statement, loan documents and a qualified professional should be consulted before making decisions about extra payments or refinancing."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PayoffNote — Mortgage Payoff & Extra Payment Calculator",
+    "url": "https://koreansumilim.github.io/mortgage-payoff-calc/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en-US",
+    "description": "Free US mortgage payoff calculator for extra monthly payments, annual or one-time lump sums, and biweekly payments — with payoff date, months saved, interest saved and a year-by-year balance ledger.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
+
+  <div class="container">
+    <header class="masthead">
+      <div class="masthead-top">
+        <span>Vol. 1 · Personal Finance Ledger</span>
+        <span>US mortgage conventions · USD · Verified Dec 24, 2026</span>
+      </div>
+      <div class="masthead-main">
+        <a class="brand" href="./" aria-label="PayoffNote home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+              <rect x="8" y="6" width="24" height="28" rx="3" fill="#FBF5E7" stroke="#3C5A35" stroke-width="2"/>
+              <path d="M13 14h14M13 20h14M13 26h9" stroke="#4F7147" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M13 7v3M20 7v3M27 7v3" stroke="#B4633A" stroke-width="2"/>
+            </svg>
+          </span>
+          <span>
+            <span class="brand-name">PayoffNote</span>
+            <span class="brand-sub">Mortgage payoff &amp; extra payment ledger</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#calculator">Calculator</a>
+          <a href="#schedule">Balance ledger</a>
+          <a href="#guide">How it works</a>
+          <a href="#faq">FAQ</a>
+          <a href="#sources">Sources</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero-kicker">Free tool · No sign-up · Nothing leaves your browser</p>
+      <h1 id="hero-title">See what one extra payment<br>does to your <em>mortgage</em>.</h1>
+      <p class="hero-sub">Enter your loan once. PayoffNote shows your monthly principal &amp; interest, your new payoff date, how many months you cut, how much interest you save, and a year-by-year balance ledger — monthlies, yearly lump sums, a one-time lump sum, or biweekly payments.</p>
+      <ul class="hero-chips" aria-label="What you get">
+        <li>Standard monthly amortization</li>
+        <li>Biweekly = half × 26 payments</li>
+        <li>Escrow kept separate</li>
+      </ul>
+    </section>
+
+    <section class="calc-section" id="calculator" aria-labelledby="calc-title">
+      <h2 id="calc-title" class="sr-only">Mortgage payoff calculator</h2>
+      <div class="ledger-grid">
+
+        <!-- LEFT: The Ledger -->
+        <form class="card" id="pn-form" novalidate>
+          <div class="ledger-head">
+            <h2>The Ledger</h2>
+            <span>Loan worksheet</span>
+          </div>
+
+          <div class="field">
+            <label for="pn-principal">Loan amount <span class="unit">USD $</span></label>
+            <input type="number" id="pn-principal" name="pn-principal" min="1000" max="20000000" step="1000" inputmode="numeric" value="350000" autocomplete="off">
+            <div class="chip-row" aria-label="Loan amount quick picks">
+              <button type="button" class="chip-btn" data-principal="250000">$250k</button>
+              <button type="button" class="chip-btn" data-principal="350000">$350k</button>
+              <button type="button" class="chip-btn" data-principal="450000">$450k</button>
+              <button type="button" class="chip-btn" data-principal="600000">$600k</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="pn-rate">Interest rate <span class="unit">% / year</span></label>
+              <input type="number" id="pn-rate" name="pn-rate" min="0" max="30" step="0.01" inputmode="decimal" value="6.5" autocomplete="off">
+              <div class="chip-row" aria-label="Rate quick picks">
+                <button type="button" class="chip-btn" data-rate="5.5">5.5%</button>
+                <button type="button" class="chip-btn" data-rate="6.5">6.5%</button>
+                <button type="button" class="chip-btn" data-rate="7.5">7.5%</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pn-term">Loan term <span class="unit">years</span></label>
+              <input type="number" id="pn-term" name="pn-term" min="1" max="50" step="1" inputmode="numeric" value="30" autocomplete="off">
+              <p class="field-hint">Fixed-rate amortizing loan, monthly compounding.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="pn-start">First payment month</label>
+              <input type="month" id="pn-start" name="pn-start" value="2027-01">
+            </div>
+            <div class="field">
+              <span class="field-label" id="freq-label">Payment frequency</span>
+              <div class="freq-toggle" role="radiogroup" aria-labelledby="freq-label">
+                <label class="freq-option"><input type="radio" name="pn-freq" value="monthly" checked> Monthly</label>
+                <label class="freq-option"><input type="radio" name="pn-freq" value="biweekly"> Biweekly (½ × 26)</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pn-extra" id="pn-extra-label">Extra monthly payment <span class="unit">USD $</span></label>
+            <input type="number" id="pn-extra" name="pn-extra" min="0" max="100000" step="10" inputmode="numeric" value="200" autocomplete="off">
+            <div class="chip-row" aria-label="Extra payment quick picks">
+              <button type="button" class="chip-btn" data-extra="0">$0</button>
+              <button type="button" class="chip-btn" data-extra="100">$100</button>
+              <button type="button" class="chip-btn" data-extra="200">$200</button>
+              <button type="button" class="chip-btn" data-extra="500">$500</button>
+            </div>
+            <p class="field-hint">Applied to principal every payment. In biweekly mode, this is the extra added to each biweekly payment.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="pn-annual-lump">Annual lump sum <span class="unit">USD $</span></label>
+              <input type="number" id="pn-annual-lump" name="pn-annual-lump" min="0" max="500000" step="100" inputmode="numeric" value="0" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="pn-annual-month">Paid every</label>
+              <select id="pn-annual-month" name="pn-annual-month">
+                <option value="1" selected>January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="pn-once-lump">One-time lump sum <span class="unit">USD $</span></label>
+              <input type="number" id="pn-once-lump" name="pn-once-lump" min="0" max="2000000" step="500" inputmode="numeric" value="0" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="pn-once-month">At payment # <span class="unit">month</span></label>
+              <input type="number" id="pn-once-month" name="pn-once-month" min="1" max="600" step="1" inputmode="numeric" value="12" autocomplete="off">
+            </div>
+          </div>
+
+          <details class="escrow-box" open>
+            <summary>Escrow — property tax &amp; insurance (kept separate)</summary>
+            <p class="escrow-note">Escrow is collected monthly by your servicer for taxes and insurance. It is not principal and does not earn or save interest — shown separately so your total monthly payment is realistic.</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="pn-tax">Property tax <span class="unit">$ / year</span></label>
+                <input type="number" id="pn-tax" name="pn-tax" min="0" max="200000" step="100" inputmode="numeric" value="4200" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="pn-insurance">Home insurance <span class="unit">$ / year</span></label>
+                <input type="number" id="pn-insurance" name="pn-insurance" min="0" max="100000" step="50" inputmode="numeric" value="1800" autocomplete="off">
+              </div>
+            </div>
+          </details>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-soft" id="pn-copy">Copy summary</button>
+            <button type="button" class="btn btn-ghost" id="pn-link">Copy link</button>
+            <button type="reset" class="btn btn-mini" id="pn-reset">Reset example</button>
+          </div>
+          <p class="form-footnote">Your numbers stay in this browser and are only shared if you copy the link. Estimate only — not financial, tax or legal advice.</p>
+        </form>
+
+        <!-- RIGHT: The statement -->
+        <div class="statement" id="pn-statement" aria-live="polite">
+          <span class="stamp" id="pn-freq-badge">Monthly</span>
+          <p class="statement-kicker">Payoff statement · estimate</p>
+          <h2 class="statement-title">Your mortgage, rewritten</h2>
+          <p class="statement-sub" id="pn-loan-summary">$350,000 · 6.5% · 30 years · first payment January 2027</p>
+
+          <div class="fig-main">
+            <span class="fig-main-label" id="pn-payment-label">Monthly principal &amp; interest</span>
+            <strong class="fig-main-val" id="pn-payment" data-value="0">$0.00</strong>
+            <p class="fig-main-sub" id="pn-accel-payment">—</p>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat highlight">
+              <span>New payoff date</span>
+              <strong id="pn-payoff-date">—</strong>
+              <small>On schedule: <b id="pn-baseline-payoff-date">—</b></small>
+            </div>
+            <div class="stat">
+              <span>Time saved</span>
+              <strong id="pn-months-saved" data-value="0">—</strong>
+              <small>vs. on-schedule payoff</small>
+            </div>
+            <div class="stat highlight">
+              <span>Interest saved</span>
+              <strong id="pn-interest-saved" data-value="0">$0</strong>
+              <small>over the life of the loan</small>
+            </div>
+            <div class="stat">
+              <span>Total interest (with extra)</span>
+              <strong id="pn-new-interest" data-value="0">$0</strong>
+              <small>Baseline: <b id="pn-baseline-interest" data-value="0">$0</b></small>
+            </div>
+            <div class="stat">
+              <span>Total paid (principal + interest)</span>
+              <strong id="pn-total-paid" data-value="0">$0</strong>
+              <small>excludes escrow</small>
+            </div>
+            <div class="stat">
+              <span>Monthly escrow (tax + insurance)</span>
+              <strong id="pn-escrow">$0.00/mo</strong>
+              <small>separate from principal &amp; interest</small>
+            </div>
+            <div class="stat">
+              <span>Total monthly (on schedule)</span>
+              <strong id="pn-total-monthly">$0.00/mo</strong>
+              <small>P&amp;I + escrow</small>
+            </div>
+            <div class="stat">
+              <span>Total monthly (with extra)</span>
+              <strong id="pn-total-monthly-accel">$0.00/mo</strong>
+              <small>accelerated P&amp;I + escrow</small>
+            </div>
+          </div>
+
+          <p class="statement-note" id="pn-verdict">Enter your loan to see your payoff estimate.</p>
+
+          <div class="statement-actions">
+            <button type="button" class="btn btn-primary" id="pn-view-ledger">View balance ledger ↓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Year-by-year balance ledger ===================== -->
+    <section class="section" id="schedule" aria-labelledby="schedule-title">
+      <div class="section-head">
+        <p class="sec-eyebrow">Ledger · side by side</p>
+        <h2 id="schedule-title">Year-by-year balance comparison</h2>
+      </div>
+      <div class="table-card">
+        <div class="table-head">
+          <h3>Balance at the end of each loan year</h3>
+          <span id="pn-row-count">Year-by-year balance · 30 rows</span>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger-table" aria-label="Year-by-year mortgage balance comparison">
+            <thead>
+              <tr>
+                <th scope="col">Loan year</th>
+                <th scope="col">Baseline balance (on schedule)</th>
+                <th scope="col">PayoffNote balance (with extra)</th>
+                <th scope="col">Principal ahead</th>
+              </tr>
+            </thead>
+            <tbody id="pn-year-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== How it works ===================== -->
+    <section class="section" id="guide" aria-labelledby="guide-title">
+      <div class="section-head">
+        <p class="sec-eyebrow">The math, plainly</p>
+        <h2 id="guide-title">How mortgage payoff math works</h2>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3>① Monthly amortization</h3>
+          <p>Each payment covers that month's interest first, and whatever is left reduces principal. Early payments are mostly interest — which is why a little extra principal early goes a long way.</p>
+          <ul>
+            <li>Interest = remaining balance × annual rate ÷ 12</li>
+            <li>Principal = payment − interest</li>
+            <li>Month by month to payoff</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <h3>② Extra payments</h3>
+          <p>Extra monthly amounts, a yearly lump sum (e.g. a bonus or tax refund) and one-time lump sums are all applied to principal. Skipping a year is not modeled — the annual amount repeats each year in the chosen month.</p>
+          <ul>
+            <li>Extra monthly: added every payment</li>
+            <li>Annual lump sum: once a year, chosen month</li>
+            <li>One-time lump sum: at a chosen payment #</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <h3>③ Biweekly payments</h3>
+          <p>Switch to biweekly and you pay half of your monthly principal &amp; interest every two weeks. That is 26 payments a year — the same as 13 monthly payments, one extra month every year.</p>
+          <ul>
+            <li>Biweekly payment = monthly P&amp;I ÷ 2</li>
+            <li>Interest accrues at annual rate ÷ 26 per period</li>
+            <li>Often pays off a 30-year loan years sooner</li>
+          </ul>
+        </article>
+      </div>
+      <div class="formula-box">
+        <h3>The formula behind the statement</h3>
+        <p>Monthly principal &amp; interest: <code>M = P × r ÷ (1 − (1 + r)^−n)</code> where <code>P</code> is the loan amount, <code>r = annual rate ÷ 12</code>, and <code>n = term in months</code>.</p>
+        <p>Escrow is simply <code>(annual property tax + annual homeowners insurance) ÷ 12</code>. It is collected by your servicer and is not part of principal or interest, so PayoffNote shows it on its own line and never lets extra payments change it.</p>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="sec-eyebrow">Questions, answered</p>
+        <h2 id="faq-title">Mortgage payoff FAQ</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>How is a monthly mortgage payment calculated?</summary>
+          <p>For a fixed-rate, fully amortizing loan, the monthly principal &amp; interest is M = P × r ÷ (1 − (1 + r)^−n), where P is the loan amount, r is the annual interest rate divided by 12, and n is the loan term in months. Each month, interest is charged on the remaining balance and the rest of the payment reduces principal.</p>
+        </details>
+        <details>
+          <summary>How does an extra monthly payment shorten my mortgage?</summary>
+          <p>Every extra dollar goes straight to principal, so all future interest is charged on a smaller balance. Because interest compounds over many years, even a modest extra monthly amount can cut months — sometimes years — off the payoff date and save thousands in interest. Enter an amount in the extra monthly payment field to see your own payoff date and savings.</p>
+        </details>
+        <details>
+          <summary>How does biweekly payment work?</summary>
+          <p>In biweekly mode you pay half of your monthly principal &amp; interest every two weeks. There are 26 biweekly payments in a year, which equals 13 monthly payments — the same as making one extra monthly payment each year. PayoffNote accrues interest at the annual rate divided by 26 for each biweekly period, so the payoff date reflects the earlier payments as well as the extra payment.</p>
+        </details>
+        <details>
+          <summary>Are annual and one-time lump sums applied to principal right away?</summary>
+          <p>Yes. In this calculator an annual lump sum is applied once each year in the month you choose (for example every January, or every April with a tax refund), and a one-time lump sum is applied at the payment number you enter. Both reduce principal immediately and therefore cut future interest.</p>
+        </details>
+        <details>
+          <summary>What is escrow, and why is it shown separately?</summary>
+          <p>Escrow is the account your mortgage servicer uses to collect and pay property taxes and homeowners insurance. Your monthly escrow amount is (annual property tax + annual homeowners insurance) ÷ 12. It is not principal or interest, extra payments do not change it, and PayoffNote keeps it on its own line so your total monthly housing payment stays realistic.</p>
+        </details>
+        <details>
+          <summary>How much does an extra $100 a month save on a 30-year mortgage?</summary>
+          <p>It depends on your balance and rate, but the effect is large: on a $350,000 loan at 6.5% for 30 years, an extra $100 a month typically shortens the term by several years and saves tens of thousands of dollars in interest. Try your own numbers in the calculator — the year-by-year ledger shows how much principal ahead you are at the end of each year.</p>
+        </details>
+        <details>
+          <summary>What if my interest rate is 0%?</summary>
+          <p>The calculator still works: with a 0% rate the payment is simply the loan amount divided by the number of months, and extra payments shorten the term without any interest savings. Simply enter 0 in the interest rate field.</p>
+        </details>
+        <details>
+          <summary>Why does the payoff date change when I switch to biweekly with no extra payment?</summary>
+          <p>Because 26 half-payments a year equal 13 full monthly payments — one extra payment per year. Even with the extra field set to $0, biweekly payments pay principal down faster and move the payoff date up compared with the monthly schedule.</p>
+        </details>
+        <details>
+          <summary>Does this calculator include PMI, HOA fees, closing costs or late fees?</summary>
+          <p>No. PayoffNote covers principal, interest, and a simple escrow estimate for property tax and homeowners insurance. Private mortgage insurance (PMI), HOA dues, closing costs, late fees, rate changes on an adjustable-rate loan and lender-specific rounding are not modeled. Check your loan estimate or servicer statement for those amounts.</p>
+        </details>
+        <details>
+          <summary>Is PayoffNote financial advice?</summary>
+          <p>No. PayoffNote is a free educational calculator and its results are estimates based on the numbers you enter and standard fixed-rate amortization conventions. It is not financial, tax, legal or investment advice. Your lender or servicer's actual statement, loan documents and a qualified professional should be consulted before making decisions about extra payments or refinancing.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== Sources & disclaimer ===================== -->
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <div class="section-head">
+        <p class="sec-eyebrow">References · checked Dec 24, 2026</p>
+        <h2 id="sources-title">Sources &amp; method</h2>
+      </div>
+      <div class="sources-grid">
+        <div class="source-item">
+          <strong>Consumer Financial Protection Bureau — Owning a Home</strong>
+          <span>Mortgage basics, Loan Estimate &amp; monthly payment components (principal, interest, escrow)</span>
+          <a href="https://www.consumerfinance.gov/owning-a-home/" target="_blank" rel="noopener">consumerfinance.gov/owning-a-home</a>
+        </div>
+        <div class="source-item">
+          <strong>CFPB — What is an escrow or impound account?</strong>
+          <span>How servicers collect property taxes and insurance with your mortgage payment</span>
+          <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-an-escrow-or-impound-account-en-140/" target="_blank" rel="noopener">consumerfinance.gov · escrow</a>
+        </div>
+        <div class="source-item">
+          <strong>CFPB — Mortgage tools &amp; resources</strong>
+          <span>Comparing loan offers, amortization and payoff considerations</span>
+          <a href="https://www.consumerfinance.gov/consumer-tools/mortgages/" target="_blank" rel="noopener">consumerfinance.gov · mortgages</a>
+        </div>
+        <div class="source-item">
+          <strong>PayoffNote method note</strong>
+          <span>Fixed-rate monthly amortization with monthly compounding; biweekly = monthly P&amp;I ÷ 2 × 26 periods/year; annual and one-time lump sums applied to principal at the chosen payment; escrow estimated as (property tax + insurance) ÷ 12 and excluded from interest math.</span>
+        </div>
+      </div>
+
+      <div class="disclaimer" id="disclaimer">
+        <h2>Estimate only — not financial, tax or legal advice</h2>
+        <p>PayoffNote is a free educational calculator. Results are estimates based on the numbers you enter and standard fixed-rate monthly amortization conventions, and they are <strong>not financial, tax, legal or investment advice</strong>. Actual payoff dates and interest depend on your loan documents, lender rounding, payment posting dates, fees (PMI, HOA, late fees), rate adjustments and your servicer's rules. Confirm your actual payoff figure and any extra-payment rules with your lender or servicer before acting.</p>
+        <p class="disclaimer-meta">Checked 2026-12-24 · USD · US fixed-rate mortgages · Escrow shown separately · No affiliation with any lender or servicer</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Own-product promo slot (rendered from config.js; own product only, no third-party affiliate links) -->
+  <div class="slot-stack">
+    <div id="promo-slot" class="slot" hidden></div>
+    <div id="cross-slot" class="slot" hidden></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">PayoffNote</p>
+        <p class="footer-desc">Mortgage payoff &amp; extra payment calculator · free web tool · 2026</p>
+      </div>
+      <div class="footer-meta">
+        <a href="#calculator">Calculator</a>
+        <a href="#schedule">Balance ledger</a>
+        <a href="#guide">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#sources">Sources</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
